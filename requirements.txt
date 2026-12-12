@@ -3,3 +3,4 @@ flask-socketio
 pyTelegramBotAPI
 eventlet
 gunicorn
+pyTelegramBotAPI==4.23.0
