@@ -749,5 +749,5 @@ def run_polling():
 
 if __name__ == "__main__":
     threading.Thread(target=run_polling, daemon=True).start()
-    web_app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+    run_web()
     
