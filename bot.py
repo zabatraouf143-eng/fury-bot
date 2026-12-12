@@ -742,8 +742,12 @@ def run_web():
     web_app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
 
 
-if __name__ == "__main__":
-    threading.Thread(target=run_web, daemon=True).start()
+def run_polling():
     print("Bot is running...")
-    bot.infinity_polling(skip_pending=True)
-  
+    bot.infinity_polling(skip_pending=True, non_stop=True)
+
+
+if __name__ == "__main__":
+    threading.Thread(target=run_polling, daemon=True).start()
+    web_app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
+    
