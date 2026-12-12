@@ -973,6 +973,24 @@ def handle_messages(message):
         return
 
 
+import threading
+from flask import Flask
+
+web_app = Flask(__name__)
+
+
+@web_app.route("/")
+def home():
+    return "Bot is alive!"
+
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    web_app.run(host="0.0.0.0", port=port)
+
+
 if __name__ == "__main__":
+    threading.Thread(target=run_web, daemon=True).start()
     print("Bot is running...")
     bot.infinity_polling(skip_pending=True)
+    
