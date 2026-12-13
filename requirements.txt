@@ -4,3 +4,4 @@ pyTelegramBotAPI
 eventlet
 gunicorn
 pyTelegramBotAPI==4.23.0
+psycopg2-binary
