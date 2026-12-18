@@ -1,10 +1,12 @@
 from threading import Thread
 from flask import Flask
 import telebot
-from config import BOT_TOKEN, PORT
+from config import PORT
 import db
 from handlers_user import register_user_handlers
 from handlers_admin import register_admin_handlers
+
+BOT_TOKEN = "8925665338:AAHMGcJeQTHtvP7H6CmQmVECvWd7rWMcKCs"
 
 app = Flask(__name__)
 
@@ -30,4 +32,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
+    
