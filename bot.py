@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 import telebot
 from telebot import types
 
-TOKEN = "8925665338:AAHMGcJeQTHtvP7H6CmQmVECvWd7rWMcKCs"
+TOKEN = "8925665338:AAEc8VNkL4etJ2plfQIMRnYzncddzzeNTU8"
 BOT_VERSION = "V3"
 ADMIN_MAIN = "raouf100K"
 APPROVERS = {"raouf100K", "shad6w66"}
