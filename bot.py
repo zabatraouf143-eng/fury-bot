@@ -544,7 +544,26 @@ def on_msg(m):
         kb.add(types.InlineKeyboardButton("🔙 رجوع", callback_data="admin_menu"))
         bot.send_message(m.chat.id, f"👤 ID: {tid}\nالحالة: {status}\nمرات الحظر: {r['ban_count']}", reply_markup=kb)
 
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+class HealthHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(b"OK")
+
+    def log_message(self, format, *args):
+        return
+
+def start_health_server():
+    port = int(os.environ.get("PORT", "10000"))
+    server = ThreadingHTTPServer(("0.0.0.0", port), HealthHandler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+
 if __name__ == "__main__":
     init_db()
+    start_health_server()
     bot.infinity_polling(skip_pending=True)
-            
+    
