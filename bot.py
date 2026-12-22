@@ -432,7 +432,7 @@ def build_verify_url(uid, slot, code):
 def generate_code_for_user(uid, slot):
     code = hashlib.sha256(f"{uid}:{slot}:{time.time()}:{random.random()}".encode()).hexdigest()[:10].upper()
     with db() as c:
-        c.execute("INSERT OR REPLACE INTO codes(code, uid, slot, used, created_ts) VALUES (?,?,?,0,?)", (code, uid, slot, int(time.time())))
+                c.execute("INSERT OR REPLACE INTO codes(code, uid, slot, used, created_ts) VALUES (?,?,?,?,?)", (code, uid, slot, 0, int(time.time())))
     return code
 
 @bot.message_handler(commands=["start"])
